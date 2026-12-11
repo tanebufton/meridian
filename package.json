@@ -14,9 +14,9 @@
     "dev:api": "node server/api/index.js",
     "dev:admin": "node server/admin/index.js",
     "dev:probe": "node server/probe/index.js",
-    "test": "node --test \"tests/*.test.js\"",
+    "test": "node --test tests/*.test.js",
     "lint": "eslint .",
-    "test:ui": "node --test \"tests/ui/*.test.js\""
+    "test:ui": "node --test tests/ui/*.test.js"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.5",

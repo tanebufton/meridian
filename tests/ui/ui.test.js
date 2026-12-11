@@ -124,7 +124,7 @@ test('target page: chart overlays, AS path, route-change history and tools', asy
   assert.ok((await page.textContent('.aspath')).includes('AS4637'));
   await page.click('text=Traceroute'); await page.waitForSelector('table');
   assert.match(await page.textContent('table'), /Telstra Global/);
-  assert.match(await page.textContent('body'), /Route changes/);
+  await page.waitForSelector('text=Route changes'); // the route-change history loads separately and renders nothing until it arrives
   await page.click('button:text-is("Fit")'); await page.click('button:text-is("Log")'); await page.click('button:text-is("Linear")');
   await page.click('summary:has-text("Share")'); await page.waitForSelector('text=Download CSV');
   assert.deepEqual(page.errors, []);
