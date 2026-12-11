@@ -102,7 +102,7 @@ Modern network latency monitoring — a spiritual successor to SmokePing.
 
 ### Prerequisites
 
-- Node.js ≥ 20
+- Node.js ≥ 22
 - npm
 - `ping` binary available (standard on Linux)
 - `traceroute` binary available (`apt install traceroute`)
@@ -118,7 +118,7 @@ bash scripts/setup.sh
 ```
 
 The setup script will:
-1. Check Node.js ≥ 20
+1. Check Node.js ≥ 22
 2. Install npm dependencies
 3. Run database migrations (idempotent)
 4. Optionally seed example targets
@@ -193,8 +193,16 @@ A backup on the same disk doesn't survive the disk: copy `data/backups/` somewhe
 ## Upgrade Steps
 
 ```bash
+bash scripts/upgrade.sh
+```
+
+The upgrade script checks the checkout has no local changes, stops the Meridian PM2 processes, copies the database to `data/backups/pre-upgrade-….db`, and upgrades Node.js to 22 if the server is on an older version (through nvm if that's how Node was installed, otherwise from NodeSource's apt repository). It then pulls the latest code, reinstalls dependencies with `npm ci` (native modules like `better-sqlite3` must be rebuilt for a new Node), migrates the database, builds both frontends, starts the processes and checks `/health` on both servers. If a step fails it stops and prints how to roll back. Run it as the user that owns the PM2 processes (root under the default setup). `--yes` skips the questions and `--skip-pull` keeps the current code.
+
+Meridian needs Node.js 22 or later: `better-sqlite3` 13 doesn't support Node 20. To upgrade by hand instead, move to Node 22 first and run `pm2 update` so PM2 itself runs on it, then:
+
+```bash
 git pull
-npm install
+npm ci
 npm run migrate      # takes an automatic snapshot of the database first
 npm run build
 pm2 restart all
