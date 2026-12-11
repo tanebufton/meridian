@@ -380,7 +380,7 @@ npm run lint      # ESLint on the backend, scripts and tests
 npm run build && npm run test:ui   # browser tests (Playwright + Chromium)
 ```
 
-GitHub Actions runs lint, the tests on Node 20 and 22, both builds and the browser suite on every push and pull request. The browser suite exists because several regressions (a charting upgrade that silently removed the spread bands, a missing import that crashed a modal) were invisible to unit tests and to the build.
+GitHub Actions runs lint, the tests on Node 22 and 24, both builds and the browser suite on every push and pull request. The browser suite exists because several regressions (a charting upgrade that silently removed the spread bands, a missing import that crashed a modal) were invisible to unit tests and to the build.
 
 ---
 

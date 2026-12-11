@@ -14,9 +14,9 @@
     "dev:api": "node server/api/index.js",
     "dev:admin": "node server/admin/index.js",
     "dev:probe": "node server/probe/index.js",
-    "test": "node --test tests/*.test.js",
+    "test": "node --test \"tests/*.test.js\"",
     "lint": "eslint .",
-    "test:ui": "node --test tests/ui/*.test.js"
+    "test:ui": "node --test \"tests/ui/*.test.js\""
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.5",
@@ -41,7 +41,7 @@
     "playwright": "^1.65.2"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.0.0"
   },
   "overrides": {
     "react": "^19.3.1",
